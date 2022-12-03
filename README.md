@@ -16,7 +16,7 @@ A Bayesian perspective is taken to perform statistical inference, hyperparameter
 
 - [Project Code](https://github.com/dev-sangeet/rental-price-intelligence/blob/main/Project/airbnb_project.py)
 
-- [Feature Engineering & Data Cleaning](https://github.com/dev-sangeet/rental-price-intelligence/blob/main/Functions/general_functions.py)
+- [Data Cleaning, Feature Engineering & XAI](https://github.com/dev-sangeet/rental-price-intelligence/blob/main/Functions/general_functions.py)
 
 - [Computer Vision algorithms](https://github.com/dev-sangeet/rental-price-intelligence/blob/main/Functions/cv_functions.py)
 
