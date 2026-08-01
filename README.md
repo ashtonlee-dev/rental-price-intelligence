@@ -1,67 +1,69 @@
-# Airbnb Price Prediction :house:
+# Airbnb Price Prediction
 
-Looking for a fair-priced Airbnb listing to book? 
+This repository contains code and notebooks used for a Bachelor thesis project that explores Machine Learning, Deep Learning and Explainable AI (XAI) methods to predict Airbnb listing prices and analyze guest sentiment for Los Angeles listings (summer 2022).
 
-Are you a real estate firm or Airbnb host seeking to set competitive prices?
+The project includes:
+- Data retrieval and preprocessing for Inside Airbnb datasets (listings and reviews).
+- NLP sentiment analysis on reviews (VADER customizations and a RoBERTa transformer used in deployment).
+- Computer Vision (transfer learning via DeepFace) to infer host gender from profile pictures.
+- Several ML and DL models for price prediction (Bayesian & frequentist approaches, Random Forest variants, XGBoost, ANN, Bayesian Neural Network).
+- XAI tools (SHAP, LIME, PDP/ICE) to interpret model behavior.
 
-Artificial Intelligence is surely the way to go! :robot:
+Data sources
+- Listings and reviews were retrieved from Inside Airbnb: http://insideairbnb.com/
 
- Machine Learning and Deep Learning algorithms are used to accurately predict Airbnb rental prices.
+Quick links
+- Project pipeline script: Project/airbnb_project.py
+- Streamlit demo app: Deployment/app.py
+- Transformer-based sentiment helper used by the app: Deployment/sentiment.py
+- Core functions are under the Functions/ folder
 
-Two datasets for Los Angeles city are retrieved from [Inside Airbnb](http://insideairbnb.com/): listings data and the reviews dataset.
+Important notes before running anything locally
+- This repository relies on many heavy Python packages (tensorflow, torch, transformers, deepface, shap, lime, xgboost, etc.). Installing and running the full pipeline may require substantial disk space, RAM and (for deep models) a GPU.
+- The Project pipeline downloads data from Inside Airbnb and performs extensive preprocessing and modeling; expect long runtimes for the end-to-end script.
+- The Streamlit app expects a serialized XGBoost model at Deployment/xgb_reg.pkl; the NLP demo downloads a transformer model from Hugging Face when first used.
 
-Combining custom functions, transfer learning and Open Source AI frameworks such as scikit-learn, TensorFlow and PyTorch, several AI models are built to help economic agents make informed decisions.
+Minimum recommended dependencies (indicative)
+- python >= 3.8
+- pandas, numpy, scipy
+- scikit-learn
+- xgboost
+- tensorflow and keras (for ANN components)
+- torch and blitz (for Bayesian NN)
+- transformers (for transformer sentiment model)
+- deepface (for CV model)
+- shap, lime (for XAI)
+- streamlit (for the deployed app)
 
-A Bayesian perspective is taken to perform statistical inference, hyperparameter tuning and data modeling.
+Because different environments and versions may cause incompatibilities, use a virtual environment or conda environment and install packages as needed.
 
-Additionally, XAI methods are used to overcome the black box problem of AI algorithms.
+Quickstart
+1. Create and activate a virtual environment:
+   - python -m venv .venv  &&  source .venv/bin/activate  (Linux/macOS)
+   - python -m venv .venv  &&  .\.venv\Scripts\activate  (Windows)
 
-# Price Prediction App
-[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://airbnb-prices.streamlit.app/)
+2. Install the libraries you need. For example:
+   - pip install pandas numpy scipy scikit-learn xgboost transformers torch tensorflow deepface shap lime streamlit
 
-Click on the icon above to acces the Airbnb Price Prediction Web App!
+3. To run the Streamlit demo locally (if you have the model Deployment/xgb_reg.pkl available):
+   - cd repository-root
+   - streamlit run Deployment/app.py
 
-# Bachelor Thesis Document
+4. To run the full analysis pipeline (long running and resource intensive):
+   - python Project/airbnb_project.py
 
-The link below gives access to the thesis explaining all Machine Learning, XAI and Statistical Inference techniques. 
+Repository structure (high level)
+- Deployment/: Streamlit app and small helper (sentiment transformer loader) used for the demo.
+- Functions/: Reusable functions for preprocessing, ML/DL models, NLP, CV and XAI.
+- Project/: End-to-end analysis notebook/script that ties data retrieval, preprocessing, modeling and interpretation.
+- README.md: This file.
 
-- [Thesis Document](https://github.com/dev-sangeet/rental-price-intelligence/blob/main/Project/Thesis.pdf)
+Contributing or experimenting locally
+- If you want to reproduce parts of the analysis, run individual functions from Functions/ with a small sample of data first.
+- For heavy models (ANNs, BNNs, XGBoost hyperparameter tuning) consider reducing max_evals or using smaller datasets to iterate quickly.
 
-# General Code
+License
+- Code in this repository is provided as-is for research and learning purposes. Check any included files for additional license information.
 
-Since Python code has been divided into multiples files, the one below combined all the programmed functions for retrieving relevant results.
-
-- [Project Code](https://github.com/dev-sangeet/rental-price-intelligence/blob/main/Project/airbnb_project.py)
-
-# Preprocessing and Responsible AI
-
-From creating and modifying features to opening the black box problem of AI, all Data Mining algorithms can be found in the following link.
-
-- [Data Cleaning, Feature Engineering & XAI](https://github.com/dev-sangeet/rental-price-intelligence/blob/main/Functions/general_functions.py)
-
-# NLP and CV
-
-NLP and Computer Vision algorithms used on the reviews and listings dataset, respectively. 
-
-VADER, a sentiment analysis tool was tweaked so as to adapt it to Airbnb data.
-
-For CV, a pretrained Deep Learning model called deepface was utilized.
-
-- [NLP algorithms](https://github.com/dev-sangeet/rental-price-intelligence/blob/main/Functions/nlp_functions.py)
-
-- [Computer Vision algorithms](https://github.com/dev-sangeet/rental-price-intelligence/blob/main/Functions/cv_functions.py)
-
-# Machine Learning and Deep Learning
-
-AI algorithms for predicting prices. In the ML part, Bayesian Ridge Regression, Elastic Net Regression, Random Forest, Bayesian Random Forest,
-and XGBoost were used.
-
-For DL, Artificial Neural Networks and Bayesian Neural Networks were built. 
-
-Note that TPE algorithm (Bayesian Optimization) was used to select the best performing hyperparameters.
-
-- [Machine Learning modeling](https://github.com/dev-sangeet/rental-price-intelligence/blob/main/Functions/ml_models.py)
-
-- [Deep Learning modeling](https://github.com/dev-sangeet/rental-price-intelligence/blob/main/Functions/dl_models.py)
-
-- [Bayesian Random Forest adaption](https://github.com/dev-sangeet/rental-price-intelligence/blob/main/Functions/_forest.py)
+Contact
+- The repository contains links (in code and metadata) to the project author for questions about usage or reproducibility.
