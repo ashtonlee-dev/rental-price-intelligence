@@ -1,69 +1,113 @@
 # Airbnb Price Prediction
 
-This repository contains code and notebooks used for a Bachelor thesis project that explores Machine Learning, Deep Learning and Explainable AI (XAI) methods to predict Airbnb listing prices and analyze guest sentiment for Los Angeles listings (summer 2022).
+A Bachelor thesis project for predicting Airbnb nightly prices and analyzing guest sentiment for Los Angeles listings. The analysis uses Inside Airbnb listing and review data from June 2022 and combines classical machine learning, deep learning, natural language processing, computer vision, and explainable AI techniques.
 
-The project includes:
-- Data retrieval and preprocessing for Inside Airbnb datasets (listings and reviews).
-- NLP sentiment analysis on reviews (VADER customizations and a RoBERTa transformer used in deployment).
-- Computer Vision (transfer learning via DeepFace) to infer host gender from profile pictures.
-- Several ML and DL models for price prediction (Bayesian & frequentist approaches, Random Forest variants, XGBoost, ANN, Bayesian Neural Network).
-- XAI tools (SHAP, LIME, PDP/ICE) to interpret model behavior.
+## What is included
 
-Data sources
-- Listings and reviews were retrieved from Inside Airbnb: http://insideairbnb.com/
+- Data retrieval and feature engineering for listings and reviews.
+- VADER-based sentiment analysis with project-specific vocabulary adjustments.
+- Transformer-based sentiment prediction in the Streamlit application using RoBERTa.
+- Host profile-image analysis with DeepFace and name-based gender inference.
+- Price models including Bayesian and regularized regression, Random Forest, Extra Trees, XGBoost, ANN, and Bayesian neural networks.
+- Model interpretation with SHAP, LIME, and partial-dependence/ICE plots.
 
-Quick links
-- Project pipeline script: Project/airbnb_project.py
-- Streamlit demo app: Deployment/app.py
-- Transformer-based sentiment helper used by the app: Deployment/sentiment.py
-- Core functions are under the Functions/ folder
+## Repository layout
 
-Important notes before running anything locally
-- This repository relies on many heavy Python packages (tensorflow, torch, transformers, deepface, shap, lime, xgboost, etc.). Installing and running the full pipeline may require substantial disk space, RAM and (for deep models) a GPU.
-- The Project pipeline downloads data from Inside Airbnb and performs extensive preprocessing and modeling; expect long runtimes for the end-to-end script.
-- The Streamlit app expects a serialized XGBoost model at Deployment/xgb_reg.pkl; the NLP demo downloads a transformer model from Hugging Face when first used.
+```text
+Deployment/
+├── app.py          # Streamlit price prediction and sentiment interface
+└── sentiment.py    # RoBERTa loading and text preprocessing helpers
+Functions/
+├── _forest.py      # Custom Bayesian bootstrap tree helper
+├── cv_functions.py # Computer-vision preprocessing and inference
+├── cv_functions.py # Computer-vision preprocessing and inference
+├── dl_models.py    # Neural-network models
+├── general_functions.py # Data, imputation, and XAI utilities
+├── ml_models.py    # Regression and tree-based models
+└── nlp_functions.py # Text cleaning and VADER sentiment functions
+Project/
+└── airbnb_project.py # End-to-end data, modeling, and interpretation pipeline
+```
 
-Minimum recommended dependencies (indicative)
-- python >= 3.8
-- pandas, numpy, scipy
-- scikit-learn
-- xgboost
-- tensorflow and keras (for ANN components)
-- torch and blitz (for Bayesian NN)
-- transformers (for transformer sentiment model)
-- deepface (for CV model)
-- shap, lime (for XAI)
-- streamlit (for the deployed app)
+## Data
 
-Because different environments and versions may cause incompatibilities, use a virtual environment or conda environment and install packages as needed.
+The pipeline downloads the Los Angeles listings and reviews snapshots directly from Inside Airbnb:
 
-Quickstart
-1. Create and activate a virtual environment:
-   - python -m venv .venv  &&  source .venv/bin/activate  (Linux/macOS)
-   - python -m venv .venv  &&  .\.venv\Scripts\activate  (Windows)
+- <http://insideairbnb.com/>
+- Listings and reviews snapshot used by the script: June 6, 2022
 
-2. Install the libraries you need. For example:
-   - pip install pandas numpy scipy scikit-learn xgboost transformers torch tensorflow deepface shap lime streamlit
+The script performs network downloads at runtime, so an internet connection is required. The downloaded data is transformed in memory and is not included in this repository.
 
-3. To run the Streamlit demo locally (if you have the model Deployment/xgb_reg.pkl available):
-   - cd repository-root
-   - streamlit run Deployment/app.py
+## Requirements
 
-4. To run the full analysis pipeline (long running and resource intensive):
-   - python Project/airbnb_project.py
+Python 3.8 or newer is recommended. The project depends on several scientific, machine-learning, NLP, and deep-learning packages, including:
 
-Repository structure (high level)
-- Deployment/: Streamlit app and small helper (sentiment transformer loader) used for the demo.
-- Functions/: Reusable functions for preprocessing, ML/DL models, NLP, CV and XAI.
-- Project/: End-to-end analysis notebook/script that ties data retrieval, preprocessing, modeling and interpretation.
-- README.md: This file.
+- `pandas`, `numpy`, `scipy`, `scikit-learn`
+- `xgboost`, `pymc3`, `arviz`, `hyperopt`, `hyperas`, `fitter`
+- `tensorflow`, `keras`, `torch`, `blitz`
+- `transformers`, `vaderSentiment`, `langid`, `nltk`, `beautifulsoup4`, `lxml`
+- `deepface`, `gender-guesser`
+- `shap`, `lime`, `streamlit`
 
-Contributing or experimenting locally
-- If you want to reproduce parts of the analysis, run individual functions from Functions/ with a small sample of data first.
-- For heavy models (ANNs, BNNs, XGBoost hyperparameter tuning) consider reducing max_evals or using smaller datasets to iterate quickly.
+The code was developed against older versions of some libraries. If installation fails, create an isolated environment and pin compatible versions for the Python version in use rather than installing into the system interpreter.
 
-License
-- Code in this repository is provided as-is for research and learning purposes. Check any included files for additional license information.
+## Setup
 
-Contact
-- The repository contains links (in code and metadata) to the project author for questions about usage or reproducibility.
+Create and activate a virtual environment from the repository root:
+
+```bash
+python -m venv .venv
+# Linux/macOS
+source .venv/bin/activate
+# Windows PowerShell
+.\.venv\Scripts\Activate.ps1
+```
+
+Install the packages needed for the part of the project you want to run. A broad starting point is:
+
+```bash
+pip install pandas numpy scipy scikit-learn xgboost transformers torch tensorflow deepface shap lime streamlit
+```
+
+Additional packages listed above may be required by the complete pipeline. NLTK resources used by the text-processing functions, such as English stopwords, may also need to be downloaded in the local environment.
+
+## Run the Streamlit application
+
+The application provides an interactive nightly-price estimate and a one-shot sentiment demonstration:
+
+```bash
+streamlit run Deployment/app.py
+```
+
+The price form expects the serialized model file `Deployment/xgb_reg.pkl`. That artifact is not listed among the repository files, so provide a compatible model at that path before pressing **Run the model**. The first sentiment request downloads the RoBERTa model from Hugging Face and may require additional time and disk space.
+
+The application is intended for Los Angeles listings from the 2022 study period. Its predicted price is a nightly amount, not a total booking price.
+
+## Run the full pipeline
+
+From the repository root:
+
+```bash
+python Project/airbnb_project.py
+```
+
+This is an exploratory, resource-intensive script. It downloads source data, performs image and text inference, runs hyperparameter searches, fits multiple models, samples Bayesian models, and generates interpretation plots. Expect substantial runtime, memory use, and disk usage; a GPU can be helpful for some deep-learning components.
+
+## Reproducing smaller experiments
+
+For faster iteration, import individual functions from `Functions/` and work with a small sample of the downloaded data. Reduce hyperparameter-search limits and training epochs while debugging, then restore the study settings for a full analysis. Keep preprocessing and feature encoding consistent with the pipeline when evaluating a saved model.
+
+## Scope and limitations
+
+- Results describe the Los Angeles market represented by the June 2022 snapshot and should not be treated as current market estimates.
+- Model quality depends on the downloaded data, preprocessing choices, dependency versions, and availability of external image and transformer services.
+- The complete pipeline is research code rather than a packaged production service.
+- Host attributes inferred from names or images are uncertain and should be interpreted cautiously.
+
+## License
+
+The code is provided as-is for research and learning purposes. Review any additional license notices included with dependencies or external models before redistribution.
+
+## Contact
+
+For questions about usage or reproducibility, refer to the author and project links present in the application source.
